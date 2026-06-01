@@ -1,0 +1,191 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+ 
+struct Student {
+
+    char name[50];
+    char course[50];
+    char interest[50];
+};
+
+void toUpperCase(char str[]) 
+    {int i;
+    for(i = 0; str[i] != '\0'; i++) {
+        str[i] = toupper(str[i]);}
+    
+}
+
+void displayInterests(char filename[]) 
+    {FILE *fp;
+    int ch;
+    fp = fopen(filename, "r");
+
+    if (fp == NULL) 
+        {printf("\nInterest File Not Found!\n");
+        return;}
+
+    printf("\n_______AVAILABLE INTERESTS_______\n\n");
+
+    while ((ch = fgetc(fp)) != EOF) 
+        {printf("%c", ch);}
+    fclose(fp);}
+
+void displayRoadmap(char filename[]) 
+    {FILE *fp;
+    int ch;
+    fp = fopen(filename, "r");
+
+    if (fp == NULL) 
+        {printf("\nRoadmap File Not Found!\n");
+        return;}
+
+    printf("\n_______ CAREER ROADMAP ______\n\n");
+
+    while ((ch = fgetc(fp)) != EOF) 
+        {printf("%c", ch);}
+
+    fclose(fp);}
+
+void searchRoadmap(int choice, char course[], char interest[]) 
+    {if (strcmp(course, "BCA") == 0) 
+        {switch(choice)
+            {case 1:
+                strcpy(interest, "AI");
+                displayRoadmap("ai.txt");
+                break;
+
+            case 2:
+                strcpy(interest, "Web Development");
+                displayRoadmap("web.txt");
+                break;
+
+            case 3:
+                strcpy(interest, "Cyber Security");
+                displayRoadmap("cyber.txt");
+                break;
+
+            default:
+                printf("\nInvalid Choice!\n");}
+    }
+
+    else if (strcmp(course, "BTECH") == 0) 
+        {switch(choice)
+            {case 1:
+                strcpy(interest, "AI");
+                displayRoadmap("ai.txt");
+                break;
+
+            case 2:
+                strcpy(interest, "ML");
+                displayRoadmap("ml.txt");
+                break;
+
+            case 3:
+                strcpy(interest, "Data Science");
+                displayRoadmap("ds.txt");
+                break;
+
+            default:
+                printf("\nInvalid Choice!\n");}
+    }
+
+    else if (strcmp(course, "BSC") == 0) 
+        {switch(choice) 
+            {case 1:
+                strcpy(interest, "Data Science");
+                displayRoadmap("ds.txt");
+                break;
+
+            case 2:
+                strcpy(interest, "ML");
+                displayRoadmap("ml.txt");
+                break;
+
+            default:
+                printf("\nInvalid Choice!\n");}
+    }
+
+    else 
+        {printf("\nNo Roadmap Available For This Course!\n");}
+}
+
+void registerStudent() 
+    {struct Student s;
+    FILE *fp;
+    int choice;
+
+    printf("\nEnter Student Name: ");
+    scanf(" %[^\n]", s.name);
+
+    printf("Enter Course: ");
+    scanf(" %[^\n]", s.course);
+
+    toUpperCase(s.course);
+
+    if (strcmp(s.course, "BCA") == 0)
+        {displayInterests("bca.txt");}
+        
+    else if (strcmp(s.course, "BTECH") == 0) 
+        {displayInterests("btech.txt");}
+        
+    else if (strcmp(s.course, "BSC") == 0)
+        {displayInterests("bsc.txt");}
+        
+    else 
+        {printf("\nNo Interest List Available For This Course!\n");
+        return;}
+
+    printf("\nEnter Your Interest Choice: ");
+    scanf("%d", &choice);
+
+    searchRoadmap(choice, s.course, s.interest);
+
+    fp = fopen("students.txt", "a");
+    if (fp == NULL) {
+        printf("\nFile Error!\n");
+        return;}
+        
+    fprintf(fp, "Name: %s\n", s.name);
+    fprintf(fp, "Course: %s\n", s.course);
+    fprintf(fp, "Interest: %s\n", s.interest);
+    fprintf(fp, "-----------------------------\n");
+    fclose(fp);
+    printf("\nStudent Registered Successfully!\n");}
+
+void viewStudents() {
+    FILE *fp;
+    int ch;
+    fp = fopen("students.txt", "r");
+    if (fp == NULL) {
+        printf("\nNo Student Records Found!\n");
+        return;}
+    printf("\n_______ STUDENT RECORDS_______\n\n");
+    while ((ch = fgetc(fp)) != EOF) {
+        printf("%c", ch);}
+    fclose(fp);}
+
+int main() {
+
+    int choice;
+    printf("STUDENT GUIDANCE SYSTEM\n");
+    printf("1. Register Student\n");
+    printf("2. View Students\n");
+    printf("3. Exit\n");
+    
+    printf("\nEnter Your Choice: ");
+    scanf("%d", &choice);
+    switch(choice) {
+        case 1:
+            registerStudent();
+            break;
+        case 2:
+            viewStudents();
+            break;
+        case 3:
+            printf("\nExiting Program...\n");
+            break;
+        default:
+            printf("\nInvalid Choice!\n");}
+    return 0;
+}
